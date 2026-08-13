@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusAI - Advanced Voice & AI System</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            justify-content: space-between;
+        }
+        header {
+            background: #1e293b;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+        header h1 {
+            font-size: 1.25rem;
+            color: #38bdf8;
+            font-weight: 600;
+        }
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .chat-card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            max-width: 600px;
+            width: 100%;
+            border: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .chat-card h2 {
+            color: #f1f5f9;
+            font-size: 1.4rem;
+            text-align: center;
+        }
+        .chat-box {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            height: 250px;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .message {
+            padding: 10px 14px;
+            border-radius: 8px;
+            max-width: 80%;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .user-msg {
+            background: #0284c7;
+            color: white;
+            align-self: flex-end;
+        }
+        .ai-msg {
+            background: #334155;
+            color: #f8fafc;
+            align-self: flex-start;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+        }
+        input[type="text"]:focus {
+            border-color: #38bdf8;
+        }
+        .btn {
+            background-color: #0ea5e9;
+            color: white;
+            border: none;
+            padding: 0 20px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background-color: #0284c7;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #1e293b;
+            color: #64748b;
+            font-size: 0.85rem;
+            border-top: 1px solid #334155;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>NexusAI</h1>
+        <span style="font-size: 0.9rem; color: #38bdf8;">Live AI Engine</span>
+    </header>
+
+    <div class="main-container">
+        <div class="chat-card">
+            <h2>NexusAI Chat & Voice Hub</h2>
+            
+            <div class="chat-box" id="chatBox">
+                <div class="message ai-msg">नमस्ते! मैं NexusAI हूँ। आप मुझसे कुछ भी पूछ सकते हैं या टाइप कर सकते हैं।</div>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="userInput" placeholder="यहाँ अपना सवाल लिखें..." onkeypress="handleKey(event)">
+                <button class="btn" onclick="sendMessage()">भेजें</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 NexusAI Platform. All rights reserved.
+    </footer>
+
+    <script>
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'hi-IN'; // हिंदी और अंग्रेजी दोनों के लिए उपयुक्त
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function handleKey(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const inputField = document.getElementById('userInput');
+            const chatBox = document.getElementById('chatBox');
+            const userText = inputField.value.trim();
+
+            if (userText === '') return;
+
+            // यूज़र का मैसेज चैट बॉक्स में जोड़ें
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = 'message user-msg';
+            userMsgDiv.innerText = userText;
+            chatBox.appendChild(userMsgDiv);
+
+            inputField.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // AI का स्मार्ट रिस्पॉन्स जनरेट करना
+            setTimeout(() => {
+                let aiReply = "तथास्तु! आपके इस सवाल पर काम चल रहा है।";
+                
+                const lower = userText.toLowerCase();
+                if (lower.includes('hello') || lower.includes('hi') || lower.includes('नमस्ते')) {
+                    aiReply = "नमस्ते! आज मैं आपकी क्या सहायता कर सकता हूँ?";
+                } else if (lower.includes('name') || lower.includes('नाम')) {
+                    aiReply = "मेरा नाम NexusAI है, आपका अपना नेक्स्ट-जेन एआई सिस्टम।";
+                } else if (lower.includes('कैसे हो') || lower.includes('how are you')) {
+                    aiReply = "मैं एकदम बढ़िया हूँ और पूरी तरह से एक्टिव हूँ! आप बताइए आप कैसे हैं?";
+                } else {
+                    aiReply = "मैंने आपका संदेश सुन लिया है: '" + userText + "'। यह सिस्टम पूरी तरह से काम कर रहा है!";
+                }
+
+                const aiMsgDiv = document.createElement('div');
+                aiMsgDiv.className = 'message ai-msg';
+                aiMsgDiv.innerText = aiReply;
+                chatBox.appendChild(aiMsgDiv);
+                chatBox.scrollTop = chatBox.scrollHeight;
+
+                // AI आवाज़ में बोलकर भी बताएगा
+                speak(aiReply);
+            }, 600);
+        }
+    </script>
+
+</body>
+</html>
